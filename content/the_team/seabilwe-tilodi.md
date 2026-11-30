@@ -6,7 +6,7 @@ department: "Training & Documentation"
 departmentIcon: "fa-graduation-cap"
 weight: 20
 draft: false
-image: "/img/team/seabilwe-tilodi.jpg"
+image: "/img/team/seabilwetilodi.png"
 country: "South Africa"
 github: "Seabilwe"
 education:
@@ -25,7 +25,7 @@ achievements:
   - "Passionate advocate for open source in education"
 bio: "MSc GIS and Remote Sensing. Passionate about applying open source software and open data for positive impact."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Seabilwe leads Kartoza's training efforts, bringing academic excellence and a passion for education to the role. With a Master's degree in GIS and Remote Sensing from the University of the Witwatersrand, she has deep expertise in both the technical and pedagogical aspects of geospatial education.

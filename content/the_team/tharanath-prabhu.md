@@ -6,7 +6,7 @@ department: "DevOps & Infrastructure"
 departmentIcon: "fa-server"
 weight: 40
 draft: false
-image: "/img/team/tharanath-prabhu.png"
+image: "/img/team/tharanathprabhu.jpeg"
 country: "India"
 education:
   - degree: "BTech Electronics and Communication Engineering"
@@ -21,7 +21,7 @@ achievements:
   - "Linux System Administrator transitioning to DevOps"
 bio: "BTech Electronics and Communication Engineering. Linux specialist."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Tharanath is a DevOps and System Administrator based in India, bringing a strong foundation in electronics and engineering to infrastructure management. His BTech in Electronics and Communication Engineering provides understanding of both hardware and software systems.

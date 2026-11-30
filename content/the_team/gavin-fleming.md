@@ -6,7 +6,7 @@ department: "Leadership"
 departmentIcon: "fa-crown"
 weight: 2
 draft: false
-image: "/img/team/gavin-fleming.png"
+image: "/img/team/gavinfleming.jpg"
 country: "South Africa"
 email: "gavin@kartoza.com"
 credentials:
@@ -29,7 +29,7 @@ achievements:
   - "FOSS GIS advocate since 2002"
 bio: "Professional GISc Practitioner with an MSc in Genetics. Charter OSGeo member passionate about open source and open data."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Gavin brings over two decades of experience in the geospatial industry, combining deep technical expertise with strategic business acumen. His journey began with many years of working with proprietary GIS software before discovering the transformative potential of Free and Open Source GIS in the early 2000s.

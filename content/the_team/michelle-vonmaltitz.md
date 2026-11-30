@@ -6,7 +6,7 @@ department: "Project Management"
 departmentIcon: "fa-tasks"
 weight: 61
 draft: false
-image: "/img/team/michelle-vonmaltitz.jpg"
+image: "/img/team/michellevonmaltitz.png"
 country: "South Africa"
 education:
   - degree: "Honours in GIS"
@@ -22,7 +22,7 @@ achievements:
   - "Multiple project management certifications"
 bio: "Honours GIS degree. 10 years leading diverse multi-million-rand projects."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Michelle is a Team Lead Scrum Master bringing both academic credentials and extensive practical experience to project leadership. Her Honours degree in GIS provides deep understanding of the geospatial domain in which Kartoza operates.
