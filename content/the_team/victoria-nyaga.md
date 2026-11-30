@@ -6,7 +6,7 @@ department: "GIS Specialists"
 departmentIcon: "fa-layer-group"
 weight: 30
 draft: false
-image: "/img/team/victoria-nyaga.jpg"
+image: "/img/team/victorianeema.jpg"
 country: "Kenya"
 github: "vikineema"
 education:
@@ -23,7 +23,7 @@ achievements:
   - "Developed methods to map paddy rice using remote sensing"
 bio: "GIS Product Developer bringing together geospatial engineering and data science expertise."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Victoria is a GIS Product Developer based in Kenya, bringing together geospatial engineering and data science expertise. Her BA in Engineering (Geospatial), combined with studies in Applied Data Science creates a powerful combination of spatial and analytical skills.

@@ -6,7 +6,7 @@ department: "Training & Documentation"
 departmentIcon: "fa-graduation-cap"
 weight: 21
 draft: false
-image: "/img/team/selma-vidimlic.jpg"
+image: "/img/team/selmavidimlic.jpeg"
 country: "Bosnia and Herzegovina"
 github: "selmaVH1"
 education:
@@ -22,7 +22,7 @@ achievements:
   - "Specialization in cartography and GIS documentation"
 bio: "From Sarajevo. Studied Geography and Urban Planning. Passionate about protecting nature."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Selma brings her expertise in Geography and Urban Planning to her role as QGIS Document Writer at Kartoza. Based in Bosnia and Herzegovina, she represents the company's commitment to building a diverse, global team.

@@ -6,7 +6,7 @@ department: "GIS Specialists"
 departmentIcon: "fa-layer-group"
 weight: 32
 draft: false
-image: "/img/team/lindiestrijdom.jpg"
+image: "/img/team/lindiestrijdom.png"
 country: "South Africa"
 github: "linstrijdom"
 education:
@@ -22,7 +22,7 @@ achievements:
   - "Focus on QGIS and coding automation"
 bio: "Diploma in Geo-Information and Technology. Focused on spatial problem-solving and cartographic design."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Lindie is a Junior Consultant bringing fresh energy and her formal GIS training to Kartoza's team. Her Diploma in Geo-Information and Technology provided comprehensive grounding in geospatial concepts and technologies.

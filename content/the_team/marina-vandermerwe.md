@@ -6,7 +6,7 @@ department: "Operations & Administration"
 departmentIcon: "fa-cogs"
 weight: 52
 draft: false
-image: "/img/team/marinanew.jpg"
+image: "/img/team/marinavdmerwe.jpg"
 country: "South Africa"
 skills:
   - "CRM Optimisation"
@@ -19,7 +19,7 @@ achievements:
   - "Aligning customer engagement with technical workflows"
 bio: "Strategic and customer-focused. Specialising in CRM optimisation and enhancing client interactions."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Marina is Kartoza's Relationship Manager, responsible for ensuring that client interactions are smooth, productive, and aligned with the company's technical capabilities. Her strategic, customer-focused approach helps bridge the gap between client needs and internal operations.
