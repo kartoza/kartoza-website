@@ -6,7 +6,7 @@ department: "Development"
 departmentIcon: "fa-code"
 weight: 12
 draft: false
-image: "/img/team/danang-massandy.jpg"
+image: "/img/team/danangtrimassandy.jpeg"
 country: "Indonesia"
 github: "danangmassandy"
 skills:
@@ -20,7 +20,7 @@ achievements:
   - "8 years development experience"
 bio: "Danang is a passionate Senior Full Stack Developer with extensive experience building a diverse range of applications."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Danang is a passionate Senior Full Stack Developer with extensive experience building a diverse range of applications. His enthusiasm for software development drives him to continuously explore new technologies, refine his skills, and deliver high-quality solutions.

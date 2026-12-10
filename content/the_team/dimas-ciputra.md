@@ -6,7 +6,7 @@ department: "Development"
 departmentIcon: "fa-code"
 weight: 11
 draft: false
-image: "/img/team/dimas-ciputra.jpg"
+image: "/img/team/dimastriciputra.jpeg"
 country: "Indonesia"
 github: "dimasciput"
 education:
@@ -23,7 +23,7 @@ achievements:
   - "Open source contributor since 2015"
 bio: "Dimas is a versatile Senior Developer with extensive experience building applications across mobile and web platforms."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Dimas is a versatile Senior Developer with extensive experience building applications across mobile and web platforms. His broad technical expertise enables him to work across different technologies and contribute to projects throughout the software development lifecycle.

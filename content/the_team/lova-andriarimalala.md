@@ -6,7 +6,7 @@ department: "Development"
 departmentIcon: "fa-code"
 weight: 16
 draft: false
-image: "/img/team/lova-andriarimalala.jpg"
+image: "/img/team/lovaandriarimalala.jpeg"
 country: "Madagascar"
 github: "Xpirix"
 skills:
@@ -20,7 +20,7 @@ achievements:
   - "Focus on humanitarian geospatial initiatives"
 bio: "Passionate Web GIS Developer with expertise in Python, Django, JavaScript."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-03-16
+reviewedDate: 2026-11-30
 ---
 
 Lova is a passionate Web GIS developer specialising in building geospatial web applications. Based in Madagascar, he brings a unique perspective from one of the world's most biodiverse regions.
