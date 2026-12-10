@@ -6,6 +6,7 @@ department: "GIS Specialists"
 departmentIcon: "fa-layer-group"
 weight: 31
 draft: false
+hidden: true
 image: "/img/team/jeremy-prior.jpg"
 country: "South Africa"
 education:
