@@ -468,6 +468,34 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ============================================
+    // PRE-FILL FROM LOGGED-IN USER
+    // ============================================
+    if (window.kartozaPrefillFromAuth) {
+        window.kartozaPrefillFromAuth({ name: 'fullName', email: 'email' });
+    }
+
+    // Phone and organisation aren't in the local kartoza_auth blob (it only ever stored
+    // email/fullName) - they live in ERPNext, so they need a round trip to the account API.
+    var contactAuth = window.getAuth && window.getAuth();
+    if (contactAuth && contactAuth.loggedIn) {
+        fetch('/api/method/kartoza_custom.api.get_profile', { credentials: 'include', cache: 'no-store' })
+            .then(function (response) { return response.ok ? response.json() : null; })
+            .then(function (data) {
+                if (!data) return;
+                var profile = data.message || {};
+                var phoneEl = document.getElementById('phone');
+                var orgEl = document.getElementById('organisation');
+                if (phoneEl && !phoneEl.value && profile.mobile_no) {
+                    phoneEl.value = profile.mobile_no;
+                }
+                if (orgEl && !orgEl.value && profile.customer_type === 'Company' && profile.customer_name) {
+                    orgEl.value = profile.customer_name;
+                }
+            })
+            .catch(function () {});
+    }
+
+    // ============================================
     // INTEREST PILLS - INTERACTIVE SELECTION
     // ============================================
     // (pills and interestInput already declared above for pre-fill)

@@ -1,0 +1,618 @@
+{{ partial "header.html" . }}
+{{ partial "menu.html" . }}
+
+<style>
+/* ============================================
+   ACCOUNT PAGE STYLES
+   ============================================ */
+
+.account-hero {
+    background: var(--dark2, #383939);
+    padding: 5rem 1.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.account-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(84, 162, 204,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(238, 179, 72,0.1) 0%, transparent 50%);
+}
+
+.account-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+}
+
+.account-hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+.account-hero-subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.account-section {
+    background: var(--light1, #F5F5F2);
+    min-height: 70vh;
+    padding: 3rem 1.5rem 5rem;
+}
+
+.account-wrapper {
+    width: 100%;
+    max-width: 680px;
+    margin: -2rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.account-field {
+    margin-bottom: 1.25rem;
+}
+
+.account-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media screen and (max-width: 600px) {
+    .account-field-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.account-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary2, #676869);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.account-label i {
+    color: var(--primary2, #383939);
+    font-size: 0.875em;
+}
+
+.account-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--light2, #D1D1D1);
+    border-radius: 4px;
+    font-size: 1rem;
+    color: var(--dark2, #383939);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    font-family: inherit;
+}
+
+.account-input:focus {
+    border-color: var(--primary2, #383939);
+    box-shadow: 0 0 0 3px rgba(84, 162, 204,0.12);
+}
+
+.account-message {
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+    display: none;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.account-message.is-visible {
+    display: flex;
+}
+
+.account-message.is-error {
+    background: rgba(176, 71, 60,0.08);
+    border: 1px solid rgba(176, 71, 60,0.2);
+    color: #B0473C;
+}
+
+.account-message.is-success {
+    background: rgba(60, 125, 84,0.08);
+    border: 1px solid rgba(60, 125, 84,0.2);
+    color: #3C7D54;
+}
+
+.account-message i {
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.account-auth-required {
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+}
+
+.account-address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.account-address-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--light2, #D1D1D1);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--dark2, #383939);
+    line-height: 1.5;
+}
+
+.account-address-edit {
+    flex-shrink: 0;
+}
+
+.account-address-form {
+    display: none;
+    border-top: 1px solid var(--light2, #D1D1D1);
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+}
+
+.account-address-form.is-visible {
+    display: block;
+}
+</style>
+
+<!-- Hero -->
+<section class="account-hero">
+    <div class="container">
+        <div class="account-hero-content">
+            <h1 class="account-hero-title">My Account</h1>
+            <p class="account-hero-subtitle">Manage your contact details, company information, and billing addresses</p>
+        </div>
+    </div>
+</section>
+
+<!-- Account Section -->
+<section class="account-section">
+    <div class="container">
+        <div class="account-wrapper">
+
+            <!-- Not logged in state (shown by JS if not authenticated) -->
+            <div class="card is-padded is-large has-border-top has-border-dark" id="account-auth-required" style="display:none">
+                <div class="account-auth-required has-text-centered">
+                    <div class="card-icon is-large is-accent is-round">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="card-title">Sign In Required</h3>
+                    <p class="card-description">You need to be signed in to manage your account. Please sign in to your Kartoza account to continue.</p>
+                    <a href="/login/?redirect=/my-account/" class="button is-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In to Continue
+                    </a>
+                </div>
+            </div>
+
+            <div id="account-content" style="display:none">
+
+                <!-- Profile Details -->
+                <div class="card is-padded is-large has-border-top has-border-dark">
+                    <div class="has-text-centered">
+                        <div class="card-icon is-large">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h2 class="card-title">Profile Details</h2>
+                        <p class="card-description">Keep your name, phone number, and company information up to date.</p>
+                    </div>
+
+                    <form id="profile-form" novalidate>
+                        <div class="account-field-row">
+                            <div class="account-field">
+                                <label class="account-label" for="profile-first-name">
+                                    <i class="fas fa-user"></i> First Name <span style="color:#B0473C">*</span>
+                                </label>
+                                <input class="account-input" type="text" id="profile-first-name"
+                                    name="first_name" placeholder="Captain" required>
+                            </div>
+                            <div class="account-field">
+                                <label class="account-label" for="profile-last-name">
+                                    <i class="fas fa-user"></i> Last Name
+                                </label>
+                                <input class="account-input" type="text" id="profile-last-name"
+                                    name="last_name" placeholder="GIS">
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label class="account-label" for="profile-phone">
+                                <i class="fas fa-phone-alt"></i> Phone Number
+                            </label>
+                            <input class="account-input" type="tel" id="profile-phone"
+                                name="phone" placeholder="+27 21 813 8912">
+                        </div>
+
+                        <div class="account-field">
+                            <label class="account-label" for="profile-company">
+                                <i class="fas fa-building"></i> Company Name
+                            </label>
+                            <input class="account-input" type="text" id="profile-company"
+                                name="company" placeholder="Acme Mapping Co.">
+                        </div>
+
+                        <button type="submit" class="button is-primary is-fullwidth" id="profile-submit">
+                            <span class="btn-text"><i class="fas fa-save"></i> Save Profile Details</span>
+                            <span class="btn-loading"><i class="fas fa-circle-notch fa-spin"></i> Saving...</span>
+                        </button>
+
+                        <div class="account-message is-error" id="profile-error" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="profile-error-text"></span>
+                        </div>
+                        <div class="account-message is-success" id="profile-success" role="status">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Profile details saved.</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Billing Addresses -->
+                <div class="card is-padded is-large has-border-top has-border-dark">
+                    <div class="has-text-centered">
+                        <div class="card-icon is-large">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h2 class="card-title">Billing Addresses</h2>
+                        <p class="card-description">Add or update the addresses used for billing.</p>
+                    </div>
+
+                    <div class="account-address-list" id="address-list"></div>
+
+                    <button type="button" class="button is-light is-fullwidth" id="address-add-btn">
+                        <i class="fas fa-plus"></i> Add New Address
+                    </button>
+
+                    <div class="account-address-form" id="address-form-wrapper">
+                        <form id="address-form" novalidate>
+                            <input type="hidden" id="address-name" name="address_name" value="">
+
+                            <div class="account-field">
+                                <label class="account-label" for="address-line1">
+                                    <i class="fas fa-road"></i> Address Line 1 <span style="color:#B0473C">*</span>
+                                </label>
+                                <input class="account-input" type="text" id="address-line1"
+                                    name="address_line1" placeholder="123 Map Street" required>
+                            </div>
+
+                            <div class="account-field">
+                                <label class="account-label" for="address-line2">
+                                    <i class="fas fa-road"></i> Address Line 2
+                                </label>
+                                <input class="account-input" type="text" id="address-line2"
+                                    name="address_line2" placeholder="Suite, unit, etc. (optional)">
+                            </div>
+
+                            <div class="account-field-row">
+                                <div class="account-field">
+                                    <label class="account-label" for="address-city">
+                                        <i class="fas fa-city"></i> City <span style="color:#B0473C">*</span>
+                                    </label>
+                                    <input class="account-input" type="text" id="address-city"
+                                        name="city" placeholder="Cape Town" required>
+                                </div>
+                                <div class="account-field">
+                                    <label class="account-label" for="address-state">
+                                        <i class="fas fa-map"></i> State / Province
+                                    </label>
+                                    <input class="account-input" type="text" id="address-state"
+                                        name="state" placeholder="Western Cape">
+                                </div>
+                            </div>
+
+                            <div class="account-field-row">
+                                <div class="account-field">
+                                    <label class="account-label" for="address-pincode">
+                                        <i class="fas fa-mail-bulk"></i> Postal Code
+                                    </label>
+                                    <input class="account-input" type="text" id="address-pincode"
+                                        name="pincode" placeholder="8001">
+                                </div>
+                                <div class="account-field">
+                                    <label class="account-label" for="address-country">
+                                        <i class="fas fa-globe"></i> Country <span style="color:#B0473C">*</span>
+                                    </label>
+                                    <input class="account-input" type="text" id="address-country"
+                                        name="country" placeholder="South Africa" required>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; gap:0.75rem;">
+                                <button type="submit" class="button is-primary" id="address-submit" style="flex:1">
+                                    <span class="btn-text"><i class="fas fa-save"></i> Save Address</span>
+                                    <span class="btn-loading"><i class="fas fa-circle-notch fa-spin"></i> Saving...</span>
+                                </button>
+                                <button type="button" class="button is-light" id="address-cancel-btn">
+                                    Cancel
+                                </button>
+                            </div>
+
+                            <div class="account-message is-error" id="address-error" role="alert">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span id="address-error-text"></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    'use strict';
+
+    function getAuth() {
+        try { return JSON.parse(localStorage.getItem('kartoza_auth')); } catch (e) { return null; }
+    }
+
+    function parseErrorMessage(data, fallback) {
+        var msg = '';
+        if (data && data._server_messages) {
+            try {
+                var outer = JSON.parse(data._server_messages);
+                var inner = JSON.parse(outer[0]);
+                msg = inner.message || '';
+            } catch (ex) { msg = String(data._server_messages); }
+        }
+        msg = msg || (data && data.message) || (data && data.exc_type) || fallback;
+        if (typeof msg !== 'string') msg = String(msg);
+        return msg.replace(/<[^>]*>/g, '').trim() || fallback;
+    }
+
+    // ============================================
+    // AUTH GATE
+    // ============================================
+
+    var auth = getAuth();
+    if (!auth || !auth.loggedIn) {
+        document.getElementById('account-auth-required').style.display = '';
+        return;
+    }
+    document.getElementById('account-content').style.display = '';
+
+    // ============================================
+    // PROFILE DETAILS
+    // ============================================
+
+    var profileForm = document.getElementById('profile-form');
+    var profileFirstName = document.getElementById('profile-first-name');
+    var profileLastName = document.getElementById('profile-last-name');
+    var profilePhone = document.getElementById('profile-phone');
+    var profileCompany = document.getElementById('profile-company');
+    var profileSubmit = document.getElementById('profile-submit');
+    var profileError = document.getElementById('profile-error');
+    var profileErrorText = document.getElementById('profile-error-text');
+    var profileSuccess = document.getElementById('profile-success');
+
+    var addressList = document.getElementById('address-list');
+    var addressForm = document.getElementById('address-form');
+    var addressFormWrapper = document.getElementById('address-form-wrapper');
+    var addressName = document.getElementById('address-name');
+    var addressLine1 = document.getElementById('address-line1');
+    var addressLine2 = document.getElementById('address-line2');
+    var addressCity = document.getElementById('address-city');
+    var addressState = document.getElementById('address-state');
+    var addressPincode = document.getElementById('address-pincode');
+    var addressCountry = document.getElementById('address-country');
+    var addressSubmit = document.getElementById('address-submit');
+    var addressError = document.getElementById('address-error');
+    var addressErrorText = document.getElementById('address-error-text');
+
+    function renderAddresses(addresses) {
+        addressList.innerHTML = '';
+        if (!addresses || !addresses.length) {
+            addressList.innerHTML = '<p class="card-description">No billing addresses saved yet.</p>';
+            return;
+        }
+        addresses.forEach(function(addr) {
+            var card = document.createElement('div');
+            card.className = 'account-address-card';
+            var display = (addr.display || '').replace(/<br>/g, '<br>').trim();
+            card.innerHTML =
+                '<div>' + display + '</div>' +
+                '<button type="button" class="button is-light is-small account-address-edit" data-name="' +
+                    addr.name.replace(/"/g, '&quot;') + '">' +
+                    '<i class="fas fa-pen"></i> Edit' +
+                '</button>';
+            addressList.appendChild(card);
+
+            card.querySelector('.account-address-edit').addEventListener('click', function() {
+                openAddressForm(addr);
+            });
+        });
+    }
+
+    function openAddressForm(addr) {
+        addressForm.reset();
+        addressError.classList.remove('is-visible');
+        if (addr) {
+            addressName.value = addr.name;
+            addressLine1.value = addr.address_line1 || '';
+            addressLine2.value = addr.address_line2 || '';
+            addressCity.value = addr.city || '';
+            addressState.value = addr.state || '';
+            addressPincode.value = addr.pincode || '';
+            addressCountry.value = addr.country || '';
+        } else {
+            addressName.value = '';
+        }
+        addressFormWrapper.classList.add('is-visible');
+        addressLine1.focus();
+    }
+
+    function closeAddressForm() {
+        addressFormWrapper.classList.remove('is-visible');
+        addressForm.reset();
+    }
+
+    document.getElementById('address-add-btn').addEventListener('click', function() {
+        openAddressForm(null);
+    });
+
+    document.getElementById('address-cancel-btn').addEventListener('click', function() {
+        closeAddressForm();
+    });
+
+    function loadProfile() {
+        return fetch('/api/method/kartoza_custom.api.get_profile', {
+            credentials: 'include',
+            cache: 'no-store'
+        }).then(function(response) {
+            if (response.status === 401 || response.status === 403) {
+                document.getElementById('account-content').style.display = 'none';
+                document.getElementById('account-auth-required').style.display = '';
+                return null;
+            }
+            return response.json();
+        }).then(function(data) {
+            if (!data) return;
+            var profile = data.message || {};
+            profileFirstName.value = profile.first_name || '';
+            profileLastName.value = profile.last_name || '';
+            profilePhone.value = profile.mobile_no || '';
+            profileCompany.value = profile.customer_name && profile.customer_type === 'Company'
+                ? profile.customer_name : '';
+            renderAddresses(profile.billing_addresses || []);
+        }).catch(function() {
+            renderAddresses([]);
+        });
+    }
+
+    // Keeps the nav bar's displayed name in sync immediately, without waiting for a
+    // fresh login — the server is the source of truth, this just mirrors its response.
+    function updateStoredFullName(fullName) {
+        if (!fullName) return;
+        try {
+            var stored = JSON.parse(localStorage.getItem('kartoza_auth')) || {};
+            stored.fullName = fullName;
+            localStorage.setItem('kartoza_auth', JSON.stringify(stored));
+            if (window.updateAuthNav) window.updateAuthNav();
+        } catch (e) {}
+    }
+
+    profileForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        profileError.classList.remove('is-visible');
+        profileSuccess.classList.remove('is-visible');
+
+        if (!profileFirstName.value.trim()) {
+            profileErrorText.textContent = 'First name is required.';
+            profileError.classList.add('is-visible');
+            profileFirstName.focus();
+            return;
+        }
+
+        profileSubmit.classList.add('is-loading');
+        profileSubmit.disabled = true;
+
+        fetch('/api/method/kartoza_custom.api.update_profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                first_name: profileFirstName.value.trim(),
+                last_name: profileLastName.value.trim(),
+                mobile_no: profilePhone.value.trim(),
+                company_name: profileCompany.value.trim()
+            })
+        }).then(function(response) {
+            return response.json().then(function(data) { return { ok: response.ok, data: data }; });
+        }).then(function(result) {
+            if (result.ok) {
+                profileSuccess.classList.add('is-visible');
+                updateStoredFullName(result.data.message && result.data.message.full_name);
+            } else {
+                profileErrorText.textContent = parseErrorMessage(result.data, 'Failed to save profile details. Please try again.');
+                profileError.classList.add('is-visible');
+            }
+        }).catch(function() {
+            profileErrorText.textContent = 'Unable to connect. Please check your internet connection and try again.';
+            profileError.classList.add('is-visible');
+        }).finally(function() {
+            profileSubmit.classList.remove('is-loading');
+            profileSubmit.disabled = false;
+        });
+    });
+
+    addressForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        addressError.classList.remove('is-visible');
+
+        if (!addressLine1.value.trim() || !addressCity.value.trim() || !addressCountry.value.trim()) {
+            addressErrorText.textContent = 'Address Line 1, City, and Country are required.';
+            addressError.classList.add('is-visible');
+            return;
+        }
+
+        addressSubmit.classList.add('is-loading');
+        addressSubmit.disabled = true;
+
+        fetch('/api/method/kartoza_custom.api.save_profile_address', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                address_name: addressName.value || undefined,
+                address_line1: addressLine1.value.trim(),
+                address_line2: addressLine2.value.trim(),
+                city: addressCity.value.trim(),
+                state: addressState.value.trim(),
+                pincode: addressPincode.value.trim(),
+                country: addressCountry.value.trim()
+            })
+        }).then(function(response) {
+            return response.json().then(function(data) { return { ok: response.ok, data: data }; });
+        }).then(function(result) {
+            if (result.ok) {
+                closeAddressForm();
+                loadProfile();
+            } else {
+                addressErrorText.textContent = parseErrorMessage(result.data, 'Failed to save address. Please try again.');
+                addressError.classList.add('is-visible');
+            }
+        }).catch(function() {
+            addressErrorText.textContent = 'Unable to connect. Please check your internet connection and try again.';
+            addressError.classList.add('is-visible');
+        }).finally(function() {
+            addressSubmit.classList.remove('is-loading');
+            addressSubmit.disabled = false;
+        });
+    });
+
+    loadProfile();
+
+})();
+</script>
+
+{{ partial "footer.html" . }}

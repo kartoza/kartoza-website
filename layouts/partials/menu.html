@@ -253,6 +253,20 @@ window._coursePurchaseDisabledMessage = {{ site.Params.coursePurchaseDisabledMes
 
     function clearAuth() { localStorage.removeItem(AUTH_KEY); }
 
+    // Fills matching <input> elements with the logged-in user's details, without
+    // overwriting anything the visitor already typed (e.g. a URL-param prefill, or
+    // a resubmit after a validation error). fieldMap keys are element ids, values are
+    // property names on the stored auth object (see saveAuth in login/single.html).
+    window.kartozaPrefillFromAuth = function (fieldMap) {
+        var auth = getAuth();
+        if (!auth || !auth.loggedIn) return;
+        Object.keys(fieldMap).forEach(function (fieldId) {
+            var el = document.getElementById(fieldId);
+            var value = auth[fieldMap[fieldId]];
+            if (el && value && !el.value) el.value = value;
+        });
+    };
+
     window.updateCartBadge = function(count) {
         var badge = document.getElementById('cart-count-badge');
         if (!badge) return;
