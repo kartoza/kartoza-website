@@ -7,6 +7,7 @@ department: "Operations & Administration"
 departmentIcon: "fa-cogs"
 weight: 53
 draft: false
+hidden: true
 image: "/img/team/lene-vanjaarsveld.jpg"
 country: "South Africa"
 github: "LenevJ"
@@ -23,7 +24,7 @@ achievements:
   - "Passion for brand design and storytelling"
 bio: "Dedicated graphic designer and marketing professional."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Lene is Kartoza's Marketing Co-Ordinator, bringing creative vision and design expertise to the company's brand communications. Her BA in Information Design provided a strong foundation in visual communication and design thinking.

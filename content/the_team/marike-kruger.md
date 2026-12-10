@@ -6,7 +6,7 @@ department: "Leadership"
 departmentIcon: "fa-crown"
 weight: 3
 draft: false
-image: "/img/team/marike-kruger.jpg"
+image: "/img/team/marikekruger.png"
 country: "South Africa"
 skills:
   - "Project Management"
@@ -20,7 +20,7 @@ achievements:
   - "Proven track record in organisational growth"
 bio: "Over 13 years of management experience. Project manager with a proven track record in making significant contributions to organisational growth."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Marike is the driving force behind Kartoza's operational excellence. With over 13 years of project management experience, she brings a wealth of knowledge in coordinating complex initiatives and leading diverse teams.

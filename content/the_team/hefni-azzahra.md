@@ -6,7 +6,7 @@ department: "Training & Documentation"
 departmentIcon: "fa-graduation-cap"
 weight: 22
 draft: false
-image: "/img/team/hefni-azzahra.jpg"
+image: "/img/team/hefniazzahra.jpeg"
 country: "Indonesia"
 github: "hefniraera"
 education:
@@ -19,7 +19,7 @@ skills:
   - "QGIS"
 bio: "Bachelor's in Geodetic Engineering with a strong interest in Geographic Information Systems."
 reviewedBy: "Lene van Jaarsveld"
-reviewedDate: 2026-06-19
+reviewedDate: 2026-11-30
 ---
 
 Hefni is a Junior Document Writer whose background in Geodetic Engineering brings a precise, technical perspective to documentation work. Her education provides her with a deep understanding of spatial reference systems, surveying, and the mathematical foundations of GIS.
