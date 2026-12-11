@@ -8,6 +8,7 @@ services:
     environment:
       - HUGO_PARAMS_COURSEPURCHASEDISABLED=${HUGO_PARAMS_COURSEPURCHASEDISABLED:-false}
       - HUGO_PARAMS_COURSEPURCHASEDISABLEDMESSAGE=${HUGO_PARAMS_COURSEPURCHASEDISABLEDMESSAGE:-}
+      - HUGO_PARAMS_SENTRYDSN=${SENTRY_DSN:-}
     volumes:
       - ..:/src
     working_dir: /src
@@ -34,6 +35,8 @@ services:
       - GATEWAY_ERPNEXT_API_URL=${GATEWAY_ERPNEXT_API_URL:-https://api.do.kartoza.com/erpnext/kartoza-website/api}
       - GATEWAY_ERPNEXT_API_KEY=${GATEWAY_ERPNEXT_API_KEY}
       - GATEWAY_ERPNEXT_API_SECRET=${GATEWAY_ERPNEXT_API_SECRET}
+      - SENTRY_DSN=${SENTRY_DSN:-}
+      - SENTRY_ENVIRONMENT=${SENTRY_ENVIRONMENT:-development}
     volumes:
       - ./nginx/sites-enabled-dev:/etc/nginx/sites-enabled-dev:ro
     ports:

@@ -5,8 +5,14 @@ FROM nginx:1.28.2-alpine-slim
 ARG HUGO_VERSION=0.156.0
 
 # Install Hugo, upgrade packages, and install essentials
+# nginx-mod-http-js (njs) powers deployment/nginx/njs/sentry-report.js, which reports nginx
+# error responses to Sentry. It requires a newer nginx than this base image ships, hence
+# --upgrade; /etc/nginx/modules is a symlink to a directory that doesn't exist in the
+# -alpine-slim variant, so it's recreated as a real directory before apk can extract into it.
 RUN apk upgrade --no-cache --available && \
     apk add --no-cache ca-certificates bash wget libc6-compat libstdc++ gettext && \
+    rm -f /etc/nginx/modules && mkdir -p /etc/nginx/modules && \
+    apk add --no-cache --upgrade nginx nginx-mod-http-js && \
     wget -qO- https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz | tar xz -C /usr/local/bin/ && \
     apk del wget && \
     rm -rf /var/cache/apk/* /tmp/*
@@ -17,6 +23,7 @@ COPY . /src
 COPY deployment/nginx/sites-enabled/nginx.conf /etc/nginx/nginx.conf
 COPY deployment/nginx/sites-enabled/default.conf /etc/nginx/templates/default.conf.template
 COPY deployment/nginx/sites-enabled/redirects.conf /etc/nginx/templates/redirects.conf
+COPY deployment/nginx/njs/sentry-report.js /etc/nginx/njs/sentry-report.js
 
 # Create entrypoint script
 COPY deployment/docker/entrypoint.sh /entrypoint.sh
