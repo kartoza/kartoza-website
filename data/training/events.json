@@ -6,8 +6,8 @@
     "end": "2027-01-07",
     "date_display": "5 - 7 Oct 2027",
     "location": "Online",
-    "price": null,
-    "price_currency": null,
+    "price": 7875.00,
+    "price_currency": "ZAR",
     "url": "/training-courses/introduction-to-qgis/",
     "registration_url": "https://erp.kartoza.com/shop/product/introduction-to-qgis"
   },
@@ -18,8 +18,8 @@
     "end": "2027-01-11",
     "date_display": "9 - 11 Mar 2027",
     "location": "Online",
-    "price": null,
-    "price_currency": null,
+    "price": 7875.00,
+    "price_currency": "ZAR",
     "url": "/training-courses/introduction-to-qgis/",
     "registration_url": "https://erp.kartoza.com/shop/product/introduction-to-qgis"
   },
