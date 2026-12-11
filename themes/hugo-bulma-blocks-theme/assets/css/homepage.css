@@ -10109,6 +10109,21 @@ body:has(.blog-hero) .contextmenu {
     color: var(--white);
 }
 
+.footer-legal-links button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    transition: var(--transition-fast);
+}
+
+.footer-legal-links button:hover {
+    color: var(--white);
+}
+
 .footer-legal-links .divider {
     width: 4px;
     height: 4px;
