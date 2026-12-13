@@ -2,14 +2,22 @@
 <html lang="en" class="has-navbar-fixed-top">
     <head>
         {{/* Analytics only on a production build: the sandbox (hugo --environment sandbox) and
-             `hugo server` must not send page views to the live GTM container. */}}
+             `hugo server` must not send page views to the live GTM container. GTM itself is
+             only started once the visitor accepts cookies, via window.kartozaLoadGTM
+             (see assets/js/cookie.js). */}}
         {{ if eq hugo.Environment "production" }}
-        <!-- Google Tag Manager -->
-        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-K5ZVLM25');</script>
+        <!-- Google Tag Manager (started on cookie consent) -->
+        <script>
+            window.kartozaLoadGTM = function () {
+                if (window.kartozaGTMLoaded) return;
+                window.kartozaGTMLoaded = true;
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','GTM-K5ZVLM25');
+            };
+        </script>
         <!-- End Google Tag Manager -->
         {{ end }}
 
@@ -188,12 +196,12 @@
         {{ $regionaljs := resources.Get "js/regional.js" }}
         {{ $trainingbookingjs := resources.Get "js/training-booking.js" }}
         {{/* See https://www.youtube.com/watch?v=T33NN_pPeNI */}}
-        {{ $js := slice $animatejs $expandjs $navbarjs $qrcreatejs $fusejs $markjs $matomojs $engagementjs $regionaljs $trainingbookingjs | resources.Concat "js/all.js" | resources.Minify | resources.Fingerprint }}
-        {{ if (eq .Site.Params.cookiesstate true) }}
-            {{ $cookiejs := resources.Get "js/cookie.js" }}
-            {{ $js = slice $animatejs $expandjs $navbarjs $qrcreatejs $fusejs $markjs $matomojs $engagementjs $regionaljs $trainingbookingjs $cookiejs | resources.Concat "js/all.js" | resources.Minify | resources.Fingerprint }}
-        {{ end }}   
-        <script defer src="{{ $js.RelPermalink }}"></script> 
+        {{/* Cookie consent must come last in the bundle: it decides whether to call
+             window.kartozaLoadGTM / window.kartozaLoadMatomo, which the earlier scripts
+             in this slice define. */}}
+        {{ $cookiejs := resources.Get "js/cookie.js" }}
+        {{ $js := slice $animatejs $expandjs $navbarjs $qrcreatejs $fusejs $markjs $matomojs $engagementjs $regionaljs $trainingbookingjs $cookiejs | resources.Concat "js/all.js" | resources.Minify | resources.Fingerprint }}
+        <script defer src="{{ $js.RelPermalink }}"></script>
         {{/* Search needs to be rendered as a template to ensure urls are correct */}}
         {{ $searchjs := resources.Get "js/search.js" | resources.ExecuteAsTemplate "search.js" . | resources.Minify | resources.Fingerprint }}
         <script defer src="{{ $searchjs.RelPermalink }}"></script>

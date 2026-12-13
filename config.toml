@@ -120,9 +120,6 @@ githubEditUrl = "https://github.com/kartoza/Kartoza-Hugo/edit/main"
 ### Radius for boxes (small, squared-off)
 corner-radius = "4px"
 
-## This will turn on Cookie popup. True to show popup
-cookiesstate = false
-
 # Matomo - disabled for now
 matomoURL = ""
 matomoSiteId = ''
