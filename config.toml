@@ -55,6 +55,11 @@ erpnextBaseUrl = "https://erp.kartoza.com"
 coursePurchaseDisabled = false
 coursePurchaseDisabledMessage = "Course bookings are temporarily unavailable. Please contact us to enquire about this course."
 
+# Sentry DSN for browser-side error monitoring (nginx error reporting is configured
+# separately, see deployment/nginx). Empty by default; set via HUGO_PARAMS_SENTRYDSN
+# in .env (see .env.example) — `make serve` and `make build` load that file automatically.
+sentryDsn = ""
+
 # Min hugo version
 minHugoVersion = "0.139.0"
 description = "Kartoza - Open Source Geospatial Solutions"

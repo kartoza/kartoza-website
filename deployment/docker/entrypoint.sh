@@ -47,8 +47,25 @@ ERPNEXT_API_URL="${ERPNEXT_API_URL:-https://erp.kartoza.com/api}"
 export erpnext_api_url="${ERPNEXT_API_URL}"
 export erpnext_api_host=$(echo "${ERPNEXT_API_URL}" | awk -F/ '{print $3}')
 
+# Sentry: off unless SENTRY_DSN is set. default.conf assigns these to the nginx
+# $sentry_dsn / $sentry_environment variables that njs reads (deployment/nginx/njs/sentry-report.js).
+# They're named *_value here (rather than matching the nginx variable name exactly) because
+# envsubst replaces both $name and ${name} forms - using the same name would also rewrite
+# the "set $sentry_dsn" variable reference itself, not just the value in quotes.
+# sentry_script_src / sentry_connect_src extend the CSP header so the browser SDK
+# (loaded from Sentry's CDN, see header.html) is actually allowed to run and report.
+export sentry_dsn_value="${SENTRY_DSN:-}"
+export sentry_environment_value="${SENTRY_ENVIRONMENT:-production}"
+export sentry_script_src=""
+export sentry_connect_src=""
+if [ -n "${SENTRY_DSN:-}" ]; then
+    SENTRY_INGEST_HOST=$(echo "${SENTRY_DSN}" | awk -F/ '{print $3}' | awk -F@ '{print $2}')
+    export sentry_script_src="https://browser.sentry-cdn.com"
+    export sentry_connect_src="https://${SENTRY_INGEST_HOST}"
+fi
+
 # Create temporary config with substituted variables in writable location
-envsubst '${gateway_erpnext_api_auth_base64} ${gateway_erpnext_api_url} ${gateway_erpnext_api_host} ${erpnext_api_url} ${erpnext_api_host}' < /etc/nginx/templates/default.conf.template > /tmp/nginx/conf.d/default.conf
+envsubst '${gateway_erpnext_api_auth_base64} ${gateway_erpnext_api_url} ${gateway_erpnext_api_host} ${erpnext_api_url} ${erpnext_api_host} ${sentry_dsn_value} ${sentry_environment_value} ${sentry_script_src} ${sentry_connect_src}' < /etc/nginx/templates/default.conf.template > /tmp/nginx/conf.d/default.conf
 
 # Copy redirect rules (no envsubst needed - static config)
 cp /etc/nginx/templates/redirects.conf /tmp/nginx/redirects.conf

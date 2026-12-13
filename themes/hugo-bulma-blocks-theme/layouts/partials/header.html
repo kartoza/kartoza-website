@@ -13,6 +13,32 @@
         <!-- End Google Tag Manager -->
         {{ end }}
 
+        {{/* Error monitoring: Sentry browser SDK, loaded from Sentry's own CDN with a pinned
+             version and Subresource Integrity hash (not vendored into this repo). Only loads
+             when sentryDsn is configured (HUGO_PARAMS_SENTRYDSN env var at build time); see
+             deployment/nginx for the matching CSP allowance and the SENTRY_DSN env var that
+             also drives server-side (nginx) error reporting to the same Sentry project. */}}
+        {{ with .Site.Params.sentryDsn }}
+        <script
+            src="https://browser.sentry-cdn.com/8.55.2/bundle.min.js"
+            integrity="sha384-lNMClDekFF9oPvouGJqnUSKioEadbe8byR7uGUA0sPP+g9r2x3eiErEJmm/Em+wB"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            src="https://browser.sentry-cdn.com/8.55.2/httpclient.min.js"
+            integrity="sha384-J1SmgTlE7HzGrmdQaPZN7QyTRUGIt0krKcdGMg2EnBCyk2vLAZWbMMHlgVf3pIir"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            Sentry.init({
+                dsn: {{ . | jsonify | safeJS }},
+                environment: {{ hugo.Environment | jsonify | safeJS }},
+                integrations: [Sentry.httpClientIntegration()],
+                tracesSampleRate: 0
+            });
+        </script>
+        {{ end }}
+
         <meta charset="utf-8" />
 
         <link
