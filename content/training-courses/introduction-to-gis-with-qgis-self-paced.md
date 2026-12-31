@@ -1,23 +1,27 @@
 ---
-title: "Introduction to GIS with QGIS (Self-paced)"
-item_code: "Introduction to GIS with QGIS (Self-paced)"
-price: 850.43
-price_currency: "ZAR"
-description: "A practical, beginner-friendly introduction to GIS using QGIS. Over ~18–20 hours you’ll learn how to create professional maps, work with vector and raster data, georeference scanned maps and imagery, and run basic spatial analyses using real-world case studies. The course is delivered online."
-thumbnail: "/img/courses/qgisselfpaced.png"
-duration: "~18–20 hours"
-delivery: "Self-paced · Online"
-level: "Beginner"
-certificate_label: "Accredited QGIS Certificate Included"
-shop_url: "https://erp.kartoza.com/training-courses/introduction-to-gis-with-qgis-self-paced-9ysfz"
-tags:
-  - Training
-  - QGIS Certificate
-track: "Desktop GIS"
+certificate_label: Accredited QGIS Certificate Included
+delivery: Self-paced · Online
+description: A practical, beginner-friendly introduction to GIS using QGIS. Over ~18–20
+  hours you’ll learn how to create professional maps, work with vector and raster
+  data, georeference scanned maps and imagery, and run basic spatial analyses using
+  real-world case studies. The course is delivered online.
 draft: false
-reviewedBy: "Lené van Jaarsveld"
+duration: ~18–20 hours
+item_code: Introduction to GIS with QGIS (Self-paced)
+level: Beginner
+price: 869.0
+price_currency: ZAR
+reviewedBy: Lené van Jaarsveld
 reviewedDate: 2026-09-18
+shop_url: https://erp.kartoza.com/training-courses/introduction-to-gis-with-qgis-self-paced-9ysfz
+tags:
+- Training
+- QGIS Certificate
+thumbnail: /img/courses/qgisselfpaced.png
+title: Introduction to GIS with QGIS (Self-paced)
+track: Desktop GIS
 ---
+
 <!-- {{< block
     title="Introduction to GIS with QGIS (Self-paced)"
     subtitle="Professional GIS Training"

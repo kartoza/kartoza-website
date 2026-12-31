@@ -1,16 +1,18 @@
 ---
-title: "GIS Lessons - Grade 12"
-description: "These four stand-alone extension GIS lessons cover the entire Grade 12 Geography curriculum. Case studies include the following topics: Climate, Geomorphology, Economic, and Settlement."
-thumbnail: "/img/training/gis-lessons-grade-12.jpg"
-item_code: "GR 12 GIS Course"
-shop_url: "https://erp.kartoza.com/shop/product/gis-lessons-grade-12"
-price: 245.0
-price_currency: "ZAR"
-tags:
-  - Training
+description: 'These four stand-alone extension GIS lessons cover the entire Grade
+  12 Geography curriculum. Case studies include the following topics: Climate, Geomorphology,
+  Economic, and Settlement.'
 draft: false
-reviewedBy: "Auto-generated"
+item_code: GR 12 GIS Course
+price: 257.25
+price_currency: ZAR
+reviewedBy: Auto-generated
 reviewedDate: 2026-10-01
+shop_url: https://erp.kartoza.com/shop/product/gis-lessons-grade-12
+tags:
+- Training
+thumbnail: /img/training/gis-lessons-grade-12.jpg
+title: GIS Lessons - Grade 12
 ---
 
 {{< block

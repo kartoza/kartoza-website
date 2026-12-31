@@ -1,21 +1,25 @@
 ---
-title: "Introduction to QGIS"
-description: "Master the fundamentals of desktop GIS using QGIS, the world's leading open source geographic information system. Hands-on, practitioner-taught, and immediately applicable to your real-world mapping and analysis needs."
-thumbnail: "/img/courses/qgisonline.png"
-duration: "3 Days"
-delivery: "In-person/Online"
-certificate_label: "Accredited QGIS Certificate Included"
-level: "Beginner"
-track: "Desktop GIS"
+certificate_label: Accredited QGIS Certificate Included
+date: 2024-01-01
+delivery: In-person/Online
+description: Master the fundamentals of desktop GIS using QGIS, the world's leading
+  open source geographic information system. Hands-on, practitioner-taught, and immediately
+  applicable to your real-world mapping and analysis needs.
+duration: 3 Days
+level: Beginner
+price: 7875.0
+price_currency: ZAR
+reviewedBy: Lené van Jaarsveld
+reviewedDate: 2026-09-01
+tags:
+- QGIS
+- Desktop GIS
+- Mapping
+thumbnail: /img/courses/qgisonline.png
+title: Introduction to QGIS
+track: Desktop GIS
 trackOrder: 1
 weight: 1
-tags:
-  - QGIS
-  - Desktop GIS
-  - Mapping
-date: 2024-01-01
-reviewedBy: "Lené van Jaarsveld"
-reviewedDate: 2026-09-01
 ---
 
 ## Course Overview

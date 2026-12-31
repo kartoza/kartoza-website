@@ -1,21 +1,25 @@
 ---
-title: "Enterprise GIS"
-description: "A comprehensive 5-day course covering everything you need to plan, deploy, and manage a production-grade open source GIS stack — PostGIS, GeoServer, QGIS Server, and GeoNode — within your organisation's IT environment."
-thumbnail: "/img/courses/enterprisegis.png"
-duration: "5 days"
-delivery: "In-person/Online"
-certificate_label: "Certificate of Attendance & Completion"
-level: "Advanced"
-track: "Development"
+certificate_label: Certificate of Attendance & Completion
+date: 2024-01-01
+delivery: In-person/Online
+description: A comprehensive 5-day course covering everything you need to plan, deploy,
+  and manage a production-grade open source GIS stack — PostGIS, GeoServer, QGIS Server,
+  and GeoNode — within your organisation's IT environment.
+duration: 5 days
+level: Advanced
+price: 15750.0
+price_currency: ZAR
+reviewedBy: Lené van Jaarsveld
+reviewedDate: 2026-09-01
+tags:
+- PostGIS
+- GeoServer
+- GeoNode
+thumbnail: /img/courses/enterprisegis.png
+title: Enterprise GIS
+track: Development
 trackOrder: 1
 weight: 1
-tags:
-  - PostGIS
-  - GeoServer
-  - GeoNode
-date: 2024-01-01
-reviewedBy: "Lené van Jaarsveld"
-reviewedDate: 2026-09-01
 ---
 
 ## Course Overview
