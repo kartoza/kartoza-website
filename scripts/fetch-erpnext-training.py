@@ -22,6 +22,7 @@ import sys
 import re
 import json
 import argparse
+import functools
 import requests
 import yaml
 from pathlib import Path
@@ -268,15 +269,42 @@ def fetch_item_variants(item_code: str) -> dict:
     return []
 
 
-def pick_zar_price(prices: list) -> tuple:
-    """Return (price_list_rate, currency) preferring the most recent ZAR price.
+@functools.lru_cache(maxsize=1)
+def fetch_webshop_price_list() -> str | None:
+    """Fetch the price list configured in ERPNext's Webshop Settings.
 
-    When multiple ZAR entries exist (e.g. "2024 Standard Selling - ZAR",
-    "2026 Standard Selling - ZAR"), the one with the highest year in the
-    price_list name wins. Falls back to the first price in any currency.
+    Webshop Settings is a Single doctype whose `price_list` field is what the
+    storefront actually uses to display prices, so it takes priority over any
+    local guess at which price list is "current".
+    """
+    try:
+        url = f"{ERPNEXT_URL}/api/resource/Webshop%20Settings/Webshop%20Settings"
+        response = requests.get(url, timeout=30)
+        if response.status_code == 200:
+            return response.json().get("data", {}).get("price_list")
+    except Exception as e:
+        print(f"  Warning: Could not fetch Webshop Settings price list: {e}")
+    return None
+
+
+def pick_price(prices: list, preferred_price_list: str | None = None) -> tuple:
+    """Return (price_list_rate, currency) for a variant's prices.
+
+    Prefers the price list configured in ERPNext's Webshop Settings. If that
+    price list isn't configured or none of the entries match it, falls back
+    to the most recent ZAR price list by year (e.g. "2024 Standard Selling -
+    ZAR" vs "2026 Standard Selling - ZAR"), then the first price in any
+    currency.
     """
     if not prices:
         return None, None
+
+    if preferred_price_list:
+        target = preferred_price_list.strip().lower()
+        for p in prices:
+            if p.get("price_list", "").strip().lower() == target:
+                return p.get("price_list_rate"), p.get("currency")
+
     zar_prices = [p for p in prices if p.get("currency") == "ZAR"]
     if zar_prices:
         def year_key(p):
@@ -295,6 +323,7 @@ def get_active_items_with_variants() -> list:
     price lists. The course-level price prefers ZAR; falls back to the first available.
     """
     items = fetch_website_items()
+    preferred_price_list = fetch_webshop_price_list()
     result = []
 
     for item in items:
@@ -311,7 +340,7 @@ def get_active_items_with_variants() -> list:
 
         # Derive course-level price from variant prices returned by get_attributes_and_values
         all_prices = [p for v in variants for p in v.get("prices", [])]
-        price, price_currency = pick_zar_price(all_prices)
+        price, price_currency = pick_price(all_prices, preferred_price_list)
 
         raw_slug = item.get("route", "").replace("shop/product/", "")
         clean_slug = raw_slug.replace("training/", "").replace("training-courses/", "")
@@ -344,6 +373,7 @@ def fetch_training_courses() -> list:
 def fetch_all_scheduled_sessions() -> list:
     """Fetch all scheduled training sessions (variants) from ERPNext."""
     courses = get_active_items_with_variants()
+    preferred_price_list = fetch_webshop_price_list()
     all_sessions = []
 
     for course in courses:
@@ -372,7 +402,7 @@ def fetch_all_scheduled_sessions() -> list:
             if start_date <= datetime.today().strftime("%Y-%m-%d"):
                 continue
 
-            variant_price, variant_currency = pick_zar_price(attr.get("prices", []))
+            variant_price, variant_currency = pick_price(attr.get("prices", []), preferred_price_list)
 
             all_sessions.append({
                 "course_name": course.get("name", ""),
@@ -503,6 +533,51 @@ reviewedDate: {datetime.now().strftime('%Y-%m-%d')}
     return filepath
 
 
+def update_course_price(course: dict, dry_run: bool = False) -> bool:
+    """Refresh the price front matter of an existing course page.
+
+    create_course_page() only sets price/price_currency when a course page
+    is first created, so courses without scheduled sessions (e.g. self-paced
+    courses) would otherwise keep showing a stale price forever. This updates
+    just those two fields and leaves the rest of the file untouched.
+
+    Returns True if the file was changed (or would be, in dry-run mode).
+    """
+    slug = course.get("slug") or slugify(course.get("name", ""))
+    filepath = TRAINING_CONTENT_DIR / f"{slug}.md"
+
+    price = course.get("price")
+    if price is None:
+        return False
+
+    result = read_local_file(filepath)
+    if not result:
+        return False
+
+    local_frontmatter, local_content = result
+    price_currency = course.get("price_currency")
+    if (local_frontmatter.get("price") == price
+            and local_frontmatter.get("price_currency") == price_currency):
+        return False
+
+    if dry_run:
+        print(f"  Would update price for {slug}: "
+              f"{local_frontmatter.get('price')} -> {price}")
+        return True
+
+    local_frontmatter["price"] = price
+    if price_currency:
+        local_frontmatter["price_currency"] = price_currency
+    file_content = "---\n"
+    file_content += yaml.dump(local_frontmatter, default_flow_style=False, allow_unicode=True)
+    file_content += "---\n\n"
+    file_content += local_content.strip()
+    file_content += "\n"
+    filepath.write_text(file_content)
+    print(f"  Updated price for {slug}: {price} {price_currency or ''}".strip())
+    return True
+
+
 def save_calendar_data(sessions: list, dry_run: bool = False):
     """Save training sessions as JSON data for calendar view."""
     CALENDAR_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -593,13 +668,17 @@ def sync_training_content(dry_run: bool = False):
     local_courses = get_existing_courses()
 
     new_count = 0
+    updated_price_count = 0
     for course in courses:
         slug = course.get("slug") or slugify(course.get("name", ""))
         if slug and slug not in local_courses:
             create_course_page(course, dry_run)
             new_count += 1
+        elif update_course_price(course, dry_run):
+            updated_price_count += 1
 
     print(f"\nNew course pages: {new_count}")
+    print(f"Updated course prices: {updated_price_count}")
 
     # Fetch and save scheduled sessions
     print("\nFetching scheduled sessions...")

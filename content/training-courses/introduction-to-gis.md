@@ -1,16 +1,17 @@
 ---
-title: "GIS Fundamentals for Educators"
-description: "The course is developed and delivered by experienced teachers and GIS specialists. Includes tried and tested grade 8, 10, and 12 GIS lessons."
-thumbnail: "/img/training/introduction-to-gis.jpg"
-item_code: "GIS Fundamentals for Educators"
-shop_url: "https://erp.kartoza.com/shop/product/introduction-to-gis"
-price: 1980.0
-price_currency: "ZAR"
-tags:
-  - Training
+description: The course is developed and delivered by experienced teachers and GIS
+  specialists. Includes tried and tested grade 8, 10, and 12 GIS lessons.
 draft: false
-reviewedBy: "Auto-generated"
+item_code: GIS Fundamentals for Educators
+price: 2625.0
+price_currency: ZAR
+reviewedBy: Auto-generated
 reviewedDate: 2026-10-01
+shop_url: https://erp.kartoza.com/shop/product/introduction-to-gis
+tags:
+- Training
+thumbnail: /img/training/introduction-to-gis.jpg
+title: GIS Fundamentals for Educators
 ---
 
 {{< block

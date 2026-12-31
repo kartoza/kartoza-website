@@ -1,21 +1,25 @@
 ---
-title: "Introduction to PostGIS"
-description: "A hands-on course covering spatial database concepts and practices: Store, query, analyse, and visualise spatial data using PostgreSQL and PostGIS, the industry standard open source spatial database."
-thumbnail: "/img/courses/postgisonline.png"
-duration: "2 Days"
-delivery: "In-person/Online"
-certificate_label: "Certificate of Attendance & Completion"
-level: "Intermediate"
-track: "Server & Infrastructure"
+certificate_label: Certificate of Attendance & Completion
+date: 2024-01-01
+delivery: In-person/Online
+description: 'A hands-on course covering spatial database concepts and practices:
+  Store, query, analyse, and visualise spatial data using PostgreSQL and PostGIS,
+  the industry standard open source spatial database.'
+duration: 2 Days
+level: Intermediate
+price: 6300.0
+price_currency: ZAR
+reviewedBy: Lené van Jaarsveld
+reviewedDate: 2026-08-29
+tags:
+- PostGIS
+- PostgreSQL
+- SQL
+thumbnail: /img/courses/postgisonline.png
+title: Introduction to PostGIS
+track: Server & Infrastructure
 trackOrder: 2
 weight: 3
-tags:
-  - PostGIS
-  - PostgreSQL
-  - SQL
-date: 2024-01-01
-reviewedBy: "Lené van Jaarsveld"
-reviewedDate: 2026-08-29
 ---
 
 ## Course Overview
